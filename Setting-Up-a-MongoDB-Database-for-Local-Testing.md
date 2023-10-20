@@ -19,6 +19,6 @@ Option 1 - MongoDB Compass:
 ## Configuring the Backend Environment
 1. Create a file named ```.env``` in the ```server/``` directory of the project repo.
 2. Copy and paste the following line of code into the file 
-```MONGO_DB_CONNECTION_URI=[your-mongodb-connection-uri]```
+```MONGODB_URI=[your-mongodb-connection-uri]```
 3. Replace placeholder text (```[your-mongodb-connection-uri]```) with your actual MongoDB connection URI string and save the file.
 
