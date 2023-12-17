@@ -2,12 +2,12 @@
 - .github/: Contains GitHub-specific files, including workflows for CI/CD processes.
 - src/: The source directory for all TypeScript files.
   - _tests_/: Includes integration and unit tests for the application.
-    - assets/: Static files that the server may need to serve or use.
-      - integration/: Sub-directory for integration tests.
-        - endpoints/: Integration tests for each API endpoint.
-        - users: Tests functions related to user authentication and session creation.
-      - unit/: Sub-directory for unit tests.
-        - models/: Unit tests for each Mongoose schema definition.
+    - assets/: Static files for use in tests.
+    - integration/: Sub-directory for integration tests.
+      - endpoints/: Integration tests for each API endpoint.
+      - users: Tests functions related to user authentication and session creation.
+    - unit/: Sub-directory for unit tests.
+      - models/: Unit tests for each Mongoose schema definition.
   - config/: Configuration files for different environments or aspects of the application.
   - controllers/: Controllers that handle the business logic for the application's routes.
   - middleware/: Middleware functions for Express routes.
