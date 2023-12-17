@@ -18,7 +18,7 @@
 ```
 MONGODB_URI=<your-mongodb-uri>
 GOOGLE_AUTH_CLIENT_ID=<your-google-auth-client-id>
-GOOGLE_AUTH_CLIENT_SECRET=<your-google-auth-client-secret
+GOOGLE_AUTH_CLIENT_SECRET=<your-google-auth-client-secret>
 SESSION_SECRET=some_secret
 FRONTEND_URI=http://localhost:3000              // Needed to redirect to the front-end after successful login.
 VIRUS_TOTAL_API_KEY=<your-virus-total-api-key>  // Remove this to bypass virus scanning.
