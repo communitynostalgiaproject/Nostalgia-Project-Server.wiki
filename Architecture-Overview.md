@@ -1,0 +1,23 @@
+## Directory Structure
+- .github/: Contains GitHub-specific files, including workflows for CI/CD processes.
+- src/: The source directory for all TypeScript files.
+  - _tests_/: Includes integration and unit tests for the application.
+    - assets/: Static files that the server may need to serve or use.
+      - integration/: Sub-directory for integration tests.
+        - endpoints/: Integration tests for each API endpoint.
+        - users: Tests functions related to user authentication and session creation.
+      - unit/: Sub-directory for unit tests.
+        - models/: Unit tests for each Mongoose schema definition.
+  - config/: Configuration files for different environments or aspects of the application.
+  - controllers/: Controllers that handle the business logic for the application's routes.
+  - middleware/: Middleware functions for Express routes.
+  - models/: Mongoose models to define schemas for the data.
+  - routes/: Route definitions that map endpoints to controller functions.
+  - services/: Business logic and service layer that the controllers can use.
+  - utils/: Utility functions and helpers for the application.
+  - index.ts: The entry point for the Express application.
+- types/: Custom TypeScript type definitions.
+- .env: An environment variable file template (not committed for security reasons).
+- docker-compose.yml, Dockerfile: Define the Docker container and services for the application.
+- jest.config.js, jest.setup.js: Configuration for the Jest testing framework.
+- tsconfig.json: Defines the TypeScript configuration for the app.
