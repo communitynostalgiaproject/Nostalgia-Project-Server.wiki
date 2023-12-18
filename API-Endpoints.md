@@ -21,11 +21,11 @@ The API uses Passport for authentication, supporting both Google OAuth for produ
 
 ## Base CRUD Operations
 The API uses a base class CRUDControllerBase for common CRUD operations across different models. This class provides the following endpoint handlers:
-- create: POST request to create a new document.
-- readById: GET request to retrieve a document by its ID.
-- read: GET request to retrieve documents based on query parameters.
-- update: PATCH request to update an existing document by its ID.
-- delete: DELETE request to remove a document by its ID.
+- create: `POST` request to create a new document.
+- readById: `GET` request to retrieve a document by its ID.
+- read: `GET` request to retrieve documents based on query parameters.
+- update: `PATCH` request to update an existing document by its ID.
+- delete: `DELETE` request to remove a document by its ID.
 
 ## Common "GET" Query Parameters
 For endpoints that retrieve a list of documents, the API supports several common query parameters to filter and paginate results.
