@@ -20,27 +20,27 @@ The API uses Passport for authentication, supporting both Google OAuth for produ
   - On success, users receive a logout success message. On failure, an error message is sent.
 
 ## Base CRUD Operations
-The API uses a base class CRUDControllerBase for common CRUD operations across different models. This class provides the following endpoint handlers:
-- create: `POST` request to create a new document.
-- readById: `GET` request to retrieve a document by its ID.
-- read: `GET` request to retrieve documents based on query parameters.
-- update: `PATCH` request to update an existing document by its ID.
-- delete: `DELETE` request to remove a document by its ID.
+The API uses a base class `CRUDControllerBase` for common CRUD operations across different models. This class provides the following endpoint handlers:
+- **`create`**: `POST` request to create a new document.
+- **`readById`**: `GET` request to retrieve a document by its ID.
+- **`read`**: `GET` request to retrieve documents based on query parameters.
+- **`update`**: `PATCH` request to update an existing document by its ID.
+- **`delete`**: `DELETE` request to remove a document by its ID.
 
-## Common "GET" Query Parameters
+## Common `GET` Query Parameters
 For endpoints that retrieve a list of documents, the API supports several common query parameters to filter and paginate results.
 ### Pagination
-- **limit**: Specifies the maximum number of documents to return.
-- **offset**: Specifies the number of documents to skip before starting to return results.
+- **`limit`**: Specifies the maximum number of documents to return.
+- **`offset`**: Specifies the number of documents to skip before starting to return results.
 ### Filtering by Date
-- **createdBefore**: Returns documents created before the specified date.
-- **createdAfter**: Returns documents created after the specified date.
+- **`createdBefore`**: Returns documents created before the specified date.
+- **`createdAfter`**: Returns documents created after the specified date.
 ### General Field Filtering
 - The API allows filtering by any field present on the document. For example, `status=active` would return only documents where `status` is `active`.
 
 ## Special Query Parameters for GET /experiences
-- **bbox (Bounding Box)**: Filters experiences based on a geographical bounding box. The parameter expects four comma-separated numbers representing the coordinates for the lower-left and upper-right corners of the box, e.g., `bbox=lng1,lat1,lng2,lat2`.
-- **locationsOnly**: When set to true, the response includes only the location data for each experience.
+- **`bbox` (Bounding Box)**: Filters experiences based on a geographical bounding box. The parameter expects four comma-separated numbers representing the coordinates for the lower-left and upper-right corners of the box, e.g., `bbox=lng1,lat1,lng2,lat2`.
+- **`locationsOnly`**: When set to `true`, the response includes only the location data for each experience.
 
 ## Experience Endpoints
 - **`POST /experiences/`**
@@ -72,10 +72,9 @@ For endpoints that retrieve a list of documents, the API supports several common
   - Only a moderator or an admin can update a flag.
 
 Delete Flag
-
-    DELETE /flags/:documentId
-        Requires authorization.
-        Only a moderator or an admin can delete a flag.
+- **`DELETE /flags/:documentId`**
+  - Requires authorization.
+  - Only a moderator or an admin can delete a flag.
 
 ## Reaction Endpoints
 - **`POST /reactions/`**
