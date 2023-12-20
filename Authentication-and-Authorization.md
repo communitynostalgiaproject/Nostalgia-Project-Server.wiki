@@ -5,7 +5,9 @@ The Community Nostalgia Initiative backend uses Passport.js for authentication, 
 ### Google OAuth Strategy
 - Users are redirected to Google for consent and authentication.
 - Google returns an access token, refresh token, and profile information to the server.
-- The `authCallback` function processes the received information.
+- After successful authentication a check is performed to see if the user exists in the database using their Google profile ID.
+  - If the user exists, their session is updated.
+  - If the user does not exist, a new user document is created with the details from the Google profile.
 
 ### Mock Strategy (Testing)
 - Used when `NODE_ENV` is set to "test".
