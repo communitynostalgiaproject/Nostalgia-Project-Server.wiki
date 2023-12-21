@@ -40,4 +40,4 @@ BYPASS_FILE_STORAGE=true                       // Set to bypass S3 file storage
   - Use `npm start` to run the app in production.
 - **Docker Environment**:
   - Ensure Docker is installed and running.
-  - Use docker-compose up to start the server in a Docker container as defined in the docker-compose.yml file.
+  - Use `docker-compose up` to start the server in a Docker container as defined in the `docker-compose.yml` file.
