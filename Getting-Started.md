@@ -1,12 +1,12 @@
 # Getting Started
 ## Prerequisites
-- **Node.js**: Ensure you have Node.js installed. The exact version can be determined from the engines field in package.json, if specified, or use the latest stable version.
+- **Node.js**: Ensure you have Node.js installed. The exact version can be determined from the engines field in `package.json`, if specified, or use the latest stable version.
 - **TypeScript**: The project uses TypeScript, so it should be installed globally or as part of the project dependencies.
 - **MongoDB**: A running instance of MongoDB is required for the database.
 - **Google Auth**: The app uses Google OAuth as its primary form of user authentication. To run the app locally, you'll need to obtain Google auth credentials.
 
 ## Additional Services
-- **AWS**: The app uses the AWS SDK for Javascript (V3), mainly to manage S3 storage of user images. You'll need to provide AWS access credentials to test this feature. Alternatively, set BYPASS_FILE_STORAGE=true in your environment to bypass.
+- **AWS**: The app uses the AWS SDK for Javascript (V3), mainly to manage S3 storage of user images. You'll need to provide AWS access credentials to test this feature. Alternatively, set `BYPASS_FILE_STORAGE=true` in your environment to bypass.
 - **Virus Total**: The app uses the [VirusTotal API](https://support.virustotal.com/hc/en-us/articles/115002100149-API) to scan image files prior to storage. You'll need a VirusTotal API key to test this feature.
 
 ## Installation Instructions
