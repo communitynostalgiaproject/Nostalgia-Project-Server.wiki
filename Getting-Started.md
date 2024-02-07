@@ -13,22 +13,15 @@
 - Clone the Repository: Clone the backend server repository to your local machine.
 - Install Dependencies: Run `npm install` in the project's root directory to install the required packages.
 - Environment Setup:
-  - Create a `.env` file in the root directory.
-  - Add the following keys (fill in the values as per your setup):
+  - The following will work to run the app in your local environment. See the [Environment Config Guide](https://github.com/communitynostalgiaproject/Nostalgia-Project-Server/wiki/Environment-Configuration-Guide) for more information on setting up the environment to test various features of the app and prepare it to run in production:
 ```
 MONGODB_URI=<your-mongodb-uri>
 GOOGLE_AUTH_CLIENT_ID=<your-google-auth-client-id>
 GOOGLE_AUTH_CLIENT_SECRET=<your-google-auth-client-secret>
 SESSION_SECRET=some_secret
-REDIRECT_URI=http://localhost:3000              // Needed to redirect to the front-end after successful login.
-VIRUS_TOTAL_API_KEY=<your-virus-total-api-key>  // Remove this to bypass virus scanning.
-AWS_S3_BUCKET_NAME=<your-s3-bucket-name>        
-AWS_REGION=<your-aws-region>
-AWS_ACCESS_KEY_ID=<your-aws-access-key>
-AWS_SECRET_ACCESS_KEY=<your-aws-secret>
-// or
-BYPASS_FILE_STORAGE=true                       // Set to bypass S3 file storage
-
+REDIRECT_URI=http://localhost:3000
+BYPASS_IMAGE_VIRUS_SCAN=true
+BYPASS_IMAGE_SCALING=true
 ```
 
 ## Running the Application
