@@ -103,7 +103,7 @@ But if User A calls `GET /users/1111112`, since he's requesting his own data the
 ```
 {
   _id: 1111112,
-  displayName: "User B",
+  displayName: "User A",
   emailAddress: "bboy@gmail.com",
   isModerator: false,
   isAdmin: false,
