@@ -104,7 +104,7 @@ But if User A calls `GET /users/1111111`, since he's requesting his own data the
 {
   _id: 1111111,
   displayName: "User A",
-  emailAddress: "bboy@gmail.com",
+  emailAddress: "user.a@gmail.com",
   isModerator: false,
   isAdmin: false,
   ...
