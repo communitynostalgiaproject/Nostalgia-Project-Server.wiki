@@ -99,10 +99,10 @@ Delete Flag
   displayName: "User B"
 }
 ```
-But if User A calls `GET /users/1111112`, since he's requesting his own data the response will look like this:
+But if User A calls `GET /users/1111111`, since he's requesting his own data the response will look like this:
 ```
 {
-  _id: 1111112,
+  _id: 1111111,
   displayName: "User A",
   emailAddress: "bboy@gmail.com",
   isModerator: false,
