@@ -35,6 +35,8 @@ For endpoints that retrieve a list of documents, the API supports several common
 ### Filtering by Date
 - **`createdBefore`**: Returns documents created before the specified date.
 - **`createdAfter`**: Returns documents created after the specified date.
+### Filtering by ID
+- **`excludedIds`**: Exclude documents by specifying their IDs.
 ### General Field Filtering
 - The API allows filtering by any field present on the document. For example, `status=active` would return only documents where `status` is `active`.
 
@@ -46,7 +48,7 @@ For endpoints that retrieve a list of documents, the API supports several common
 - **`POST /experiences/`**
   - Requires authentication.
   - Accepts multipart form-data with fields for experience JSON and files for `foodPhoto` and `personPhoto`.
-  - Only `foodPhoto` is required.
+  - Only `experience` and `foodPhoto` are required.
 -  **`GET /experiences/`**
   - Optional query parameters for pagination and filtering based on creation date or other model fields.
 - **`GET /experiences/:documentId`**
@@ -89,13 +91,35 @@ Delete Flag
   - Only the user who created the reaction can delete it.
 
 ## User Endpoints
+- Endpoints that return user data will only return a limited set of data if the logged-in user is not a moderator, admin, or the user whose data is being requested. This is to protect the privacy of our users.
+  - Ex. User A (not a moderator) with ID `1111111` is logged in under their own account and sends a `GET` request to `/users/1111112`. The response will look like this:
+```
+{
+  _id: 1111112,
+  displayName: "User B"
+}
+```
+But if User A calls `GET /users/1111112`, since he's requesting his own data the response will look like this:
+```
+{
+  _id: 1111112,
+  displayName: "User B",
+  emailAddress: "bboy@gmail.com",
+  isModerator: false,
+  isAdmin: false,
+  ...
+  loginCount: 205
+}
+```
 - **`GET /users/`**
   - No authentication required for listing users.
 - **`GET /users/:documentId`**
   - No authentication required for retrieving a single user.
 - **`PATCH /users/:documentId`**
   - Requires authentication.
-  - Users can update their own information.
+  - Only the user can update their own information.
+  - Filters all update fields except `displayName` to prevent things like users upgrading their own permissions. Permissions upgrades and other such changes should be made through dedicated endpoints.
 - **`DELETE /users/:documentId`**
   - Requires authentication.
-  - Users can delete their own account.
+  - Only the user can delete their own account.
+  - Accepts the `deletePosts` query parameter. If `deletePosts=true` is passed, the user's experience posts are deleted after they delete their account.
