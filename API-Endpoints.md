@@ -1,3 +1,5 @@
+This document contains detailed information about usage of our API. A reference page for each endpoint in the API can be found [here](https://communitynostalgiaproject.github.io/Nostalgia-Project-Server/).
+
 ## Postman Collection
 We've created a Postman collection to provide a comprehensive tool for exploring and interacting with the API. The collection can be accessed [here](https://restless-comet-540935.postman.co/workspace/TRM-API~fe648e45-4056-4209-9ed9-9337719cedd6/collection/11374313-12a6b453-f8e2-40ed-a285-a024155a5783?action=share&creator=11374313&active-environment=11374313-38a965dd-12a3-4c88-bfea-6170a15f8e92)
 
