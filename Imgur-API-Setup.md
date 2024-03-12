@@ -27,7 +27,7 @@ After obtaining credentials, the next step is to use them to acquire an **access
 4. **View Tokens in Postman**: A modal should pop up displaying the results of your authentication request along with your access and refresh tokens.
 ![got_tokens](https://github.com/communitynostalgiaproject/Nostalgia-Project-Server/assets/25517492/986ceb49-a4aa-47b0-911f-750cffe50352)
 5. **Add Tokens to `.env` (Docker only)**: If you're using docker-compose for development, you'll need to add your tokens to your project's `.env` file. This is because the project's docker-compose development setup is configured to automatically grab the tokens from your `.env` file and add them to your database if they are present. Copy and paste your tokens into your `.env` file with the names `IMGUR_ACCESS_TOKEN` and `IMGUR_REFRESH_TOKEN` respectively. After this, you should be all set up to run the app locally with Docker.
-6. **Add the Tokens to Your Database (Node only)**: If you're running the app in Node for development, you'll need to add the tokens to your database. You can either do this using one of two methods:
+6. **Add the Tokens to Your Database (Node only)**: If you're running the app in Node for development, you'll need to add the tokens to your database. You can accomplish this using one of two methods:
 
     a. **Add Tokens to `.env` and Run Configuration Script**: Follow the instructions in step 6 to add your auth tokens to your project's `.env` file. Make sure the `MONGODB_URI` is configured with your database URL as well. Then, run `npm run set-config`. This will run a script which grabs the Imgur tokens from `.env` and adds them to your database.
 
