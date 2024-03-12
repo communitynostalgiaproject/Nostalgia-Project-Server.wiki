@@ -1,36 +1,38 @@
 # Getting Started
-## Prerequisites
-- **Node.js**: Ensure you have Node.js installed. The exact version can be determined from the engines field in `package.json`, if specified, or use the latest stable version.
-- **TypeScript**: The project uses TypeScript, so it should be installed globally or as part of the project dependencies.
-- **MongoDB**: A running instance of MongoDB is required for the database.
-- **Google Auth**: The app uses Google OAuth as its primary form of user authentication. To run the app locally, you'll need to obtain Google auth credentials.
+## Google Authentication
+The app uses Google authentication for logging in users. In order to run the app you will need to obtain Google authentication credentials (Client ID and Client Secret) first. Instructions on to obtain Google auth credentials can be found [here](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid).
 
-## Additional Services
-- **AWS**: The app uses the AWS SDK for Javascript (V3), mainly to manage S3 storage of user images. You'll need to provide AWS access credentials to test this feature. Alternatively, set `BYPASS_FILE_STORAGE=true` in your environment to bypass.
-- **Virus Total**: The app uses the [VirusTotal API](https://support.virustotal.com/hc/en-us/articles/115002100149-API) to scan image files prior to storage. You'll need a VirusTotal API key to test this feature.
-
-## Installation Instructions
-- Clone the Repository: Clone the backend server repository to your local machine.
-- Install Dependencies: Run `npm install` in the project's root directory to install the required packages.
-- Environment Setup:
-  - The following will work to run the app in your local environment. See the [Environment Config Guide](https://github.com/communitynostalgiaproject/Nostalgia-Project-Server/wiki/Environment-Configuration-Guide) for more information on setting up the environment to test various features of the app and prepare it to run in production:
+## Basic Environment Setup
+The app makes extensive use of environment variables for configuration. To get started using the app in development, you will need to create a file named `.env` in the project root and add the following environment variables:
 ```
-MONGODB_URI=<your-mongodb-uri>
-GOOGLE_AUTH_CLIENT_ID=<your-google-auth-client-id>
-GOOGLE_AUTH_CLIENT_SECRET=<your-google-auth-client-secret>
-SESSION_SECRET=some_secret
-REDIRECT_URI=http://localhost:3000
-BYPASS_IMAGE_VIRUS_SCAN=true
-BYPASS_IMAGE_SCALING=true
+GOOGLE_AUTH_CLIENT_ID=[Your Google auth client ID]
+GOOGLE_AUTH_CLIENT_SECRET=[Your Google auth client secret]
+SESSION_SECRET=[Any string. Used to salt session IDs. (You can set this to something simple like "1234" in development)]
+REDIRECT_URI=[URL for your front end. This is usually http://localhost:3000 in development] # App just returns a success message after login if this is not configured
 ```
+These are the environment variables required to run the app locally in Docker. See the [Using Node for Development](#using-node-for-development) section for details on how to run the app on your machine outside of Docker.
 
-## Running the Application
-- **Local Development Environment**:
-  - Use `npm run dev` to start the server in development mode with hot reloading.
-- **Seeding the Database**:
-  - Run `npm run seed-db` to populate your development database with mock data.
-- **Production**:
-  - Use `npm start` to run the app in production.
-- **Docker Environment**:
-  - Ensure Docker is installed and running.
-  - Use `docker-compose up` to start the server in a Docker container as defined in the `docker-compose.yml` file.
+## Using Docker for Development
+It is highly recommended that devs use Docker in their local development environment. A `docker-compose.yml` file is provided to make running the app in a local environment simple and convenient.
+### To run the app locally using docker-compose
+1. **Install Docker and docker-compose**: Ensure that Docker and docker-compose are both installed on your host machine.
+2. **Start the App with docker-compose**: In your console, navigate to the root directory of the app and run `docker compose up`.
+3. **Use the App**: The app should be available for use.
+
+## Using Node for Development
+Devs can also run the app directly on their machine using Node.js.
+### To run the app directly on your local machine:
+1. **Node.js**: Ensure you have Node.js installed. The exact version can be determined from the engines field in `package.json`, if specified, or use the latest stable version.
+2. **MongoDB**: You will either need to install MongoDB locally or use a hosted service like [MongoDB Atlas](https://www.mongodb.com/).
+3. **Configure `MONGODB_URI`**: In addition to the environment variables outlined in [Basic Environment Setup](#basic-environment-setup), you'll also need to configure the `MONGODB_URI` variable in your environment with the URL for your MongoDB instance.
+4. **Start the App**: Run `npm run dev` to start the app.
+
+## Advanced Development Setup
+### File Storage
+The app uses file storage for images. A few different file storage solutions have been implemented in the app and which one gets used depends on which set of storage service credentials are configured in the environment:
+- **Local Storage**: If no file storage service credentials are found in the environment, the app uses the local file system to store image files. This is only for use in development.
+- **S3**: To use AWS S3 for file storage, add the `AWS_REGION` and `AWS_S3_BUCKET_NAME` variables in your environment.
+- **Imgur**: To use Imgur for file storage, add the `IMGUR_CLIENT_ID` and `IMGUR_CLIENT_SECRET` variables to your environment. See [Imgur API Setup](Imgur-API-Setup) for more info on how to use configure the app to use the Imgur API.
+
+### Virus Scanning
+The app can scan image files for viruses prior to upload if the `VIRUS_TOTAL_API_KEY` is configured in the environment with a valid API key for the [VirusTotal](https://docs.virustotal.com/reference/overview) service.
