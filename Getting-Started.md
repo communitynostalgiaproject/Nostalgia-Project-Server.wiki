@@ -1,4 +1,3 @@
-# Getting Started
 ## Google Authentication
 The app uses Google authentication for logging in users. In order to run the app you will need to obtain Google authentication credentials (Client ID and Client Secret) first. Instructions on to obtain Google auth credentials can be found [here](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid).
 
