@@ -33,3 +33,6 @@ After obtaining credentials, the next step is to use them to acquire an **access
 
     b. **Add Tokens to Database Manually**: You can also set the configuration records in the database manually using the tool of your choice. Create a collection in your MongoDB database called "configurations". Each document in the "configurations" collection should have a "key" field and a "value" field. Add a record for each token with the key field for the access token document named `IMGUR_ACCESS_TOKEN` and the key field for the refresh token named `IMGUR_REFRESH_TOKEN`. The records should look as shown.
     ![token_documents](https://github.com/communitynostalgiaproject/Nostalgia-Project-Server/assets/25517492/e667ee5f-47e7-4b25-a836-4d0d8b15ec30)
+
+## Maintaining Token Integrity (Both in development and production)
+It is possible for the access and refresh tokens to fall out of sync with the most current set of valid tokens. This can occur for a variety of reasons. If issues accessing Imgur begin to arise, re-syncing the tokens would be the first thing to try. This can be done by following the instructions in the [Obtaining Tokens](#obtaining-tokens) section and updating the tokens in the database.
