@@ -23,7 +23,7 @@ It is highly recommended that devs use Docker in their local development environ
 Devs can also run the app directly on their machine using Node.js.
 ### To run the app directly on your local machine:
 1. **Node.js**: Ensure you have Node.js installed. The exact version can be determined from the engines field in `package.json`, if specified, or use the latest stable version.
-2. **MongoDB**: You will either need to install MongoDB locally or use a hosted service like [MongoDB Atlas](https://www.mongodb.com/).
+2. **MongoDB**: You will either need to install MongoDB locally or use a hosted service like [MongoDB Atlas](https://www.mongodb.com/). See [this guide](setting-up-a-mongodb-database-for-local-testing) for more detailed help setting this up.
 3. **Configure `MONGODB_URI`**: In addition to the environment variables outlined in [Basic Environment Setup](#basic-environment-setup), you'll also need to configure the `MONGODB_URI` variable in your environment with the URL for your MongoDB instance.
 4. **Start the App**: Run `npm run dev` to start the app.
 
