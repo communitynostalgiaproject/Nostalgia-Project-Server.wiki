@@ -20,7 +20,7 @@ There should already be an app registered for the project in production. Ask sen
 After obtaining credentials, the next step is to use them to acquire an **access token** and a **refresh token**.
 ### In development or for production:
 1. **Load the Imgur API Collection in Postman**: Go to the Imgur API docs page [here](https://apidocs.imgur.com) and click "Run in Postman" in the top right corner of the docs page.
-2. **Start Auth Process in Postman**: Once the Imgur API collection is loaded in your workspace, click the "authorization" tab and fill out the form as shown, using `https://api.imgur.com/oauth2/authorize` in the "Auth URL" field and `https://api.imgur.com/oauth2/token` in the "Access Token URL" field. 
+2. **Start Auth Process in Postman**: Once the Imgur API collection is loaded in your workspace, click the "authorization" tab. Set type to "OAuth 2.0" and fill out the form as shown, using `https://api.imgur.com/oauth2/authorize` in the "Auth URL" field and `https://api.imgur.com/oauth2/token` in the "Access Token URL" field. 
 ![get_tokens](https://github.com/communitynostalgiaproject/Nostalgia-Project-Server/assets/25517492/59d98a50-df2e-4f0d-a480-854222dc411d)
 3. **Allow Postman to Access Your Imgur Account**: After clicking "Get New Access Token", an Imgur log in pop-up window should appear asking if you'd like to authorize the app to use your account. Click "Allow"
 ![imgur_consent](https://github.com/communitynostalgiaproject/Nostalgia-Project-Server/assets/25517492/79656b2d-0603-4c91-b9e2-becc59e9ae1e)
