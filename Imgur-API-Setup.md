@@ -31,5 +31,6 @@ You should be all set up to use Imgur for image storage at this point if you are
 6. **Add the Tokens to Your Database (Node only)**: If you're running the app in Node for development, you'll need to add the tokens to your database. You can either do this using one of two methods:
 
     a. **Add Tokens to `.env` and Run Configuration Script**: Follow the instructions in step 6 to add your auth tokens to your project's `.env` file. Make sure the `MONGODB_URI` is configured with your database URL as well. Then, run `npm run set-config`. This will run a script which grabs the Imgur tokens from `.env` and adds them to your database.
+
     b. **Add Tokens to Database Manually**: You can also set the configuration records in the database manually using the tool of your choice. Create a collection in your MongoDB database called "configurations". Each document in the "configurations" collection should have a "key" field and a "value" field. Add a record for each token with the key field for the access token document named `IMGUR_ACCESS_TOKEN` and the key field for the refresh token named `IMGUR_REFRESH_TOKEN`. The records should look as shown.
     ![token_documents](https://github.com/communitynostalgiaproject/Nostalgia-Project-Server/assets/25517492/e667ee5f-47e7-4b25-a836-4d0d8b15ec30)
