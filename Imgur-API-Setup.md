@@ -6,7 +6,7 @@ You will first need to obtain client ID and client secret credentials in order t
 1. Create an Imgur account or log in if you already have one.
 2. Fill out the app registration form [here](https://api.imgur.com/oauth2/addclient).
   - Select "OAuth 2 authorization with a callback url" for Authorization Type.
-  - Copy and paste this URL for Authorization callback URL: `https://api.imgur.com/oauth2/addclient`https://oauth.pstmn.io/v1/browser-callback`
+  - Copy and paste this URL for Authorization callback URL: `https://oauth.pstmn.io/v1/browser-callback`
   - No need to provide anything in the Application Website field.
 3. After successfully submitting the form, you should be shown a page that lists both your Client ID and Client secret. Copy and paste these into the `.env` file in your project directory and name them `IMGUR_CLIENT_ID` and `IMGUR_CLIENT_SECRET` respectively.
 
