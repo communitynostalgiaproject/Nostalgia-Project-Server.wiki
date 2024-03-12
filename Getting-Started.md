@@ -17,6 +17,7 @@ It is highly recommended that devs use Docker in their local development environ
 1. **Install Docker and docker-compose**: Ensure that Docker and docker-compose are both installed on your host machine.
 2. **Start the App with docker-compose**: In your console, navigate to the root directory of the app and run `docker compose up`.
 3. **Use the App**: The app should be available for use.
+4. **Optional: Set `SEED_DB` Marker**: To seed your database with test data if no existing data is present, set `SEED_DB=true` in your environment. If your database has _any_ existing data, the database seeding script will do nothing.
 
 ## Using Node for Development
 Devs can also run the app directly on their machine using Node.js.
