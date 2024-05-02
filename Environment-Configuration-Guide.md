@@ -39,7 +39,7 @@ The application is configured to use Virus Total to scan image files for viruses
 Images are scaled to enforce size limits prior to upload. This can be bypassed by setting `BYPASS_IMAGE_SCALING=true` in your environment.
 
 ## GitHub
-The application provides an endpoint for creating issues in the front end repo based on user generated bug reports. You'll need to provide a [fine-grained access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token). Make sure the token only permits access specifically to the front end repo and only includes read/write permissions for issues. Configure this environment variable to enable this feature, configure the following in your environment:
+The application provides an endpoint for creating issues in the front end repo based on user generated bug reports. You'll need to provide a [fine-grained access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token). For security, make sure the token only permits access specifically to the front end repo and only includes read/write permissions for issues. Configure this environment variable to enable this feature, configure the following in your environment:
 - `GITHUB_AUTH_TOKEN`: [your fine-grained access token]
 
 ## Summary
