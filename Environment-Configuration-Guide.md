@@ -7,11 +7,11 @@ Our application relies on various external services, including MongoDB for datab
 ## Required Environment Variables
 
 The following environment variables are required to run the app.
-- **MONGODB_URI**: Your MongoDB connection string. This is required for the app to connect to your MongoDB database.
-- **GOOGLE_AUTH_CLIENT_ID**: Your Google application's client ID, used for Google OAuth authentication.
-- **GOOGLE_AUTH_CLIENT_SECRET**: Your Google application's client secret, used alongside the client ID for OAuth authentication.
-- **SESSION_SECRET**: A secret key used for securing user sessions. This should be a random, high-entropy string.
-- **REDIRECT_URI**: The URI to redirect to after successful login. Typically points to the front-end of your application.
+- `MONGODB_URI`: Your MongoDB connection string. This is required for the app to connect to your MongoDB database.
+- `GOOGLE_AUTH_CLIENT_ID`: Your Google application's client ID, used for Google OAuth authentication.
+- `GOOGLE_AUTH_CLIENT_SECRET`: Your Google application's client secret, used alongside the client ID for OAuth authentication.
+- `SESSION_SECRET`: A secret key used for securing user sessions. This should be a random, high-entropy string.
+- `REDIRECT_URI`: The URI to redirect to after successful login. Typically points to the front-end of your application.
 
 ## Image Storage Configuration
 
@@ -34,8 +34,8 @@ This setup is essential for authorizing image uploads to Imgur through your appl
 
 ## Other Image Upload Settings
 The application is configured to use Virus Total to scan image files for viruses prior to upload. You will need to provide one of the following in your environment:
-- `**VIRUS_TOTAL_API_KEY**`: Your API key for VirusTotal.
-- `**BYPASS_IMAGE_VIRUS_SCAN**`: Bypass virus scanning on image files.
+- `VIRUS_TOTAL_API_KEY`: Your API key for VirusTotal.
+- `BYPASS_IMAGE_VIRUS_SCAN`: Bypass virus scanning on image files.
 Images are scaled to enforce size limits prior to upload. This can be bypassed by setting `BYPASS_IMAGE_SCALING=true` in your environment.
 
 ## GitHub
